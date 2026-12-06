@@ -109,14 +109,10 @@
   --hero-scrim: 0.7;
 }
 
-/* The map has no dark style without an API key, so it is softened instead. */
-.map-embed {
-  filter: grayscale(1) contrast(0.95);
-}
-
+/* The map keeps Google's colours. It has no dark style without an API key,
+   so in dark mode it is only dimmed a little to sit with the charcoal page. */
 [data-theme="xingyu-dark"] .map-embed {
-  filter: grayscale(1) invert(0.88) contrast(0.85);
-  opacity: 0.85;
+  filter: brightness(0.85);
 }
 
 @layer base {
