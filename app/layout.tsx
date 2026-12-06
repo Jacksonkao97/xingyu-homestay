@@ -137,7 +137,7 @@ export default async function RootLayout({
       className={`${sourceSerif.variable} ${sourceSans.variable} ${notoSerifSC.variable} ${notoSansSC.variable}`}
       suppressHydrationWarning
     >
-      <body className="antialiased">
+      <body className="flex min-h-dvh flex-col antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -145,7 +145,8 @@ export default async function RootLayout({
         <ThemeProvider>
           <NextIntlClientProvider>
             <Navigation />
-            {children}
+            {/* Grows so the footer sits at the bottom of short pages. */}
+            <div className="flex-1">{children}</div>
             <Footer />
           </NextIntlClientProvider>
         </ThemeProvider>
