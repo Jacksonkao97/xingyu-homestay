@@ -5,6 +5,7 @@ import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useMessages, useTranslations } from "next-intl";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import Eyebrow from "./Eyebrow";
 
 export default function Gallery() {
   const t = useTranslations("Gallery");
@@ -33,44 +34,54 @@ export default function Gallery() {
   const current = selected === null ? null : items[selected];
 
   return (
-    <section id="gallery" className="py-20 md:py-28">
-      <div className="mx-auto max-w-6xl px-5">
-        <h2 className="text-4xl font-semibold md:text-5xl">{t("title")}</h2>
-        <p className="text-base-content/70 mt-4 max-w-xl text-lg">
-          {t("subtitle")}
-        </p>
+    <section id="gallery" className="py-24 md:py-32">
+      <div className="mx-auto max-w-6xl px-6">
+        <Eyebrow>{t("eyebrow")}</Eyebrow>
+        <h2 className="mt-5 text-3xl md:text-4xl">{t("title")}</h2>
+        <p className="text-base-content/70 mt-4 max-w-xl">{t("subtitle")}</p>
 
-        <ul className="mt-12 grid auto-rows-[150px] grid-cols-2 gap-3 sm:auto-rows-[200px] md:grid-cols-3 md:gap-4 lg:auto-rows-[240px]">
+        <ul className="mt-14 grid gap-x-8 gap-y-12 md:grid-cols-6">
           {items.map((item, index) => (
             <li
               key={item.image}
               className={
                 index === 0
-                  ? "col-span-2 row-span-2"
-                  : index === items.length - 1
-                    ? "max-md:col-span-2"
-                    : undefined
+                  ? "md:col-span-6"
+                  : index < 4
+                    ? "md:col-span-2"
+                    : "md:col-span-3"
               }
             >
               <button
                 type="button"
                 onClick={() => open(index)}
                 aria-label={t("open", { title: item.title })}
-                className="group rounded-box relative block size-full overflow-hidden"
+                className="group block w-full text-left"
               >
-                <Image
-                  src={item.image}
-                  alt=""
-                  fill
-                  sizes={
-                    index === 0
-                      ? "(min-width: 768px) 66vw, 100vw"
-                      : "(min-width: 768px) 33vw, 50vw"
-                  }
-                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                />
-                <span className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/60 to-transparent px-4 pt-10 pb-3 text-left font-medium text-white md:px-5 md:pb-4">
+                <span
+                  className={`rounded-box bg-base-200 relative block overflow-hidden ${
+                    index === 0 ? "h-60 md:h-[30rem]" : "h-64 md:h-80"
+                  }`}
+                >
+                  <Image
+                    src={item.image}
+                    alt=""
+                    fill
+                    sizes={
+                      index === 0
+                        ? "(min-width: 1152px) 1104px, 100vw"
+                        : index < 4
+                          ? "(min-width: 768px) 33vw, 100vw"
+                          : "(min-width: 768px) 50vw, 100vw"
+                    }
+                    className="object-cover transition duration-700 ease-out group-hover:scale-[1.02] group-hover:opacity-90"
+                  />
+                </span>
+                <span className="border-base-300 text-base-content/70 group-hover:text-base-content mt-3 flex items-baseline justify-between border-b pb-3 text-sm transition-colors">
                   {item.title}
+                  <span className="text-base-content/40 tabular-nums">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
                 </span>
               </button>
             </li>
@@ -89,7 +100,7 @@ export default function Gallery() {
           if (e.key === "ArrowRight") step(1);
         }}
         aria-label={current?.title}
-        className="m-auto size-full max-h-none max-w-none bg-transparent backdrop:bg-black/85"
+        className="backdrop:bg-ink/90 m-auto size-full max-h-none max-w-none bg-transparent"
       >
         {current && selected !== null && (
           <div
@@ -113,10 +124,10 @@ export default function Gallery() {
                 className="btn btn-circle btn-ghost text-white hover:bg-white/10"
                 aria-label={t("previous")}
               >
-                <ChevronLeft className="size-6" />
+                <ChevronLeft className="size-6" strokeWidth={1.5} />
               </button>
               <p className="text-center">
-                <span className="font-medium">{current.title}</span>
+                <span className="font-serif text-lg">{current.title}</span>
                 <span className="block text-sm text-white/60">
                   {t("counter", { current: selected + 1, total: items.length })}
                 </span>
@@ -127,7 +138,7 @@ export default function Gallery() {
                 className="btn btn-circle btn-ghost text-white hover:bg-white/10"
                 aria-label={t("next")}
               >
-                <ChevronRight className="size-6" />
+                <ChevronRight className="size-6" strokeWidth={1.5} />
               </button>
             </div>
           </div>
@@ -139,7 +150,7 @@ export default function Gallery() {
           className="btn btn-circle btn-ghost absolute top-4 right-4 text-white hover:bg-white/10"
           aria-label={t("close")}
         >
-          <X className="size-6" />
+          <X className="size-6" strokeWidth={1.5} />
         </button>
       </dialog>
     </section>

@@ -36,7 +36,7 @@ const sourceSans = Source_Sans_3({
 
 const notoSerifSC = Noto_Serif_SC({
   variable: "--font-noto-serif-sc",
-  weight: ["500", "600"],
+  weight: ["400", "500"],
   subsets: ["latin"],
   display: "swap",
   preload: false,

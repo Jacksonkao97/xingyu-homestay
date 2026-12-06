@@ -27,25 +27,25 @@ export default function Navigation() {
   }, [isOpen]);
 
   return (
-    <header className="bg-base-100/75 border-base-content/5 fixed inset-x-0 top-0 z-40 border-b backdrop-blur-md">
-      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
+    <header className="bg-base-100 border-base-300 sticky top-0 z-40 border-b">
+      <nav className="mx-auto flex h-15 max-w-6xl items-center justify-between px-6 md:h-18">
         <Link
           href="/"
           className="flex items-center gap-2.5"
           onClick={() => setIsOpen(false)}
         >
-          <BrandMark className="size-8" />
-          <span className="font-serif text-lg font-semibold">
+          <BrandMark className="size-6" />
+          <span className="font-serif text-lg whitespace-nowrap">
             {t("siteName")}
           </span>
         </Link>
 
-        <ul className="hidden items-center gap-8 md:flex">
+        <ul className="hidden items-center gap-9 text-sm md:flex">
           {links.map(({ id, href }) => (
             <li key={id}>
               <a
                 href={href}
-                className="text-base-content/70 hover:text-base-content transition-colors"
+                className="text-base-content/70 hover:text-base-content decoration-accent underline-offset-8 transition-colors hover:underline"
               >
                 {t(id)}
               </a>
@@ -53,7 +53,7 @@ export default function Navigation() {
           ))}
         </ul>
 
-        <div className="hidden items-center gap-2 md:flex">
+        <div className="hidden items-center gap-3 md:flex">
           <LanguageSwitcher />
           <ThemeSwitcher />
         </div>
@@ -66,29 +66,33 @@ export default function Navigation() {
           aria-controls="mobile-menu"
           aria-label={isOpen ? t("closeMenu") : t("openMenu")}
         >
-          {isOpen ? <X className="size-6" /> : <Menu className="size-6" />}
+          {isOpen ? (
+            <X className="size-5" strokeWidth={1.5} />
+          ) : (
+            <Menu className="size-5" strokeWidth={1.5} />
+          )}
         </button>
       </nav>
 
       {isOpen && (
         <div
           id="mobile-menu"
-          className="bg-base-100 border-base-content/10 h-[calc(100dvh-4rem)] border-t px-5 py-8 md:hidden"
+          className="bg-base-100 border-base-300 h-[calc(100dvh-3.75rem)] border-t px-6 py-8 md:hidden"
         >
-          <ul className="space-y-1">
+          <ul>
             {links.map(({ id, href }) => (
               <li key={id}>
                 <a
                   href={href}
                   onClick={() => setIsOpen(false)}
-                  className="block py-3 font-serif text-3xl font-semibold"
+                  className="border-base-300 block border-b py-4 font-serif text-2xl"
                 >
                   {t(id)}
                 </a>
               </li>
             ))}
           </ul>
-          <div className="border-base-content/10 mt-8 flex items-center justify-between border-t pt-6">
+          <div className="mt-8 flex items-center justify-between">
             <LanguageSwitcher />
             <ThemeSwitcher />
           </div>

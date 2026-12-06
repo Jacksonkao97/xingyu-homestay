@@ -40,7 +40,11 @@ export default function ThemeSwitcher() {
       className="btn btn-ghost btn-circle size-10"
       aria-label={isDark ? t("toLight") : t("toDark")}
     >
-      {isDark ? <Sun className="size-5" /> : <Moon className="size-5" />}
+      {isDark ? (
+        <Sun className="size-[1.125rem]" strokeWidth={1.5} />
+      ) : (
+        <Moon className="size-[1.125rem]" strokeWidth={1.5} />
+      )}
     </button>
   );
 }

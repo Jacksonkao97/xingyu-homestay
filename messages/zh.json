@@ -23,6 +23,7 @@
     "secondaryCta": "看看小屋"
   },
   "Gallery": {
+    "eyebrow": "小屋",
     "title": "内部一瞥",
     "subtitle": "看看小屋的室内空间与温馨角落。",
     "open": "放大查看{title}",
@@ -40,6 +41,7 @@
     ]
   },
   "PricingSection": {
+    "eyebrow": "入住",
     "title": "设施与价格",
     "subtitle": "整栋小屋由您独享，住得舒适所需的一切都已备好。",
     "perNight": "每晚",
@@ -56,6 +58,7 @@
     ]
   },
   "Contact": {
+    "addressLabel": "地址",
     "ready": "准备好放松了吗？",
     "getInTouch": "联系我们",
     "subtitle": "对您的住宿有疑问吗？我们很乐意帮您规划完美的假期。",

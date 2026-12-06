@@ -1,39 +1,39 @@
 @import "tailwindcss";
 @plugin "daisyui";
 
-/* Highland dawn: misty blue-green paper, pine ink, lantern gold. */
+/* Rice paper: white and rice, ink text, light oak details. */
 @plugin "daisyui/theme" {
   name: "xingyu";
   default: true;
   prefersdark: false;
   color-scheme: "light";
 
-  --color-base-100: #f1f4f1;
-  --color-base-200: #e4ebe6;
-  --color-base-300: #d0dbd4;
-  --color-base-content: #1c2b27;
+  --color-base-100: #ffffff;
+  --color-base-200: #f7f3ec;
+  --color-base-300: #e4dcce;
+  --color-base-content: #1c1a17;
 
-  --color-primary: #2f5d50;
-  --color-primary-content: #f1f4f1;
-  --color-secondary: #5f7556;
-  --color-secondary-content: #f1f4f1;
-  --color-accent: #b9842c;
-  --color-accent-content: #1c2b27;
-  --color-neutral: #17222d;
-  --color-neutral-content: #e6eaf0;
+  --color-primary: #1c1a17;
+  --color-primary-content: #f7f3ec;
+  --color-secondary: #7f603c;
+  --color-secondary-content: #ffffff;
+  --color-accent: #c9a97e;
+  --color-accent-content: #1c1a17;
+  --color-neutral: #1c1a17;
+  --color-neutral-content: #f7f3ec;
 
-  --color-info: #3f7a9a;
-  --color-info-content: #f1f4f1;
-  --color-success: #2f7d5b;
-  --color-success-content: #f1f4f1;
-  --color-warning: #c8962e;
-  --color-warning-content: #1c2b27;
-  --color-error: #b4483c;
-  --color-error-content: #f1f4f1;
+  --color-info: #4f6f80;
+  --color-info-content: #ffffff;
+  --color-success: #4f7259;
+  --color-success-content: #ffffff;
+  --color-warning: #a87b3c;
+  --color-warning-content: #ffffff;
+  --color-error: #a4483c;
+  --color-error-content: #ffffff;
 
-  --radius-box: 1.25rem;
-  --radius-field: 0.625rem;
-  --radius-selector: 0.5rem;
+  --radius-box: 0.375rem;
+  --radius-field: 0.25rem;
+  --radius-selector: 0.25rem;
   --size-selector: 0.25rem;
   --size-field: 0.25rem;
   --border: 1px;
@@ -41,39 +41,39 @@
   --noise: 0;
 }
 
-/* Highland night: ink-blue sky, starlight text, brighter gold. */
+/* Lamplit cabin: warm charcoal, rice-coloured text, wood-amber light. */
 @plugin "daisyui/theme" {
   name: "xingyu-dark";
   default: false;
   prefersdark: true;
   color-scheme: "dark";
 
-  --color-base-100: #111a24;
-  --color-base-200: #0c141c;
-  --color-base-300: #1d2a37;
-  --color-base-content: #e4e8ee;
+  --color-base-100: #171513;
+  --color-base-200: #201d1a;
+  --color-base-300: #3a352f;
+  --color-base-content: #ece5d8;
 
-  --color-primary: #93c0ab;
-  --color-primary-content: #0c141c;
-  --color-secondary: #a8b993;
-  --color-secondary-content: #0c141c;
-  --color-accent: #e2b95e;
-  --color-accent-content: #0c141c;
-  --color-neutral: #1d2a37;
-  --color-neutral-content: #e4e8ee;
+  --color-primary: #ece5d8;
+  --color-primary-content: #171513;
+  --color-secondary: #c8a27a;
+  --color-secondary-content: #171513;
+  --color-accent: #c8a27a;
+  --color-accent-content: #171513;
+  --color-neutral: #2a2622;
+  --color-neutral-content: #ece5d8;
 
-  --color-info: #7fb2d0;
-  --color-info-content: #0c141c;
-  --color-success: #7cc3a0;
-  --color-success-content: #0c141c;
-  --color-warning: #e2b95e;
-  --color-warning-content: #0c141c;
-  --color-error: #e58a7e;
-  --color-error-content: #0c141c;
+  --color-info: #8fb0c0;
+  --color-info-content: #171513;
+  --color-success: #93b89b;
+  --color-success-content: #171513;
+  --color-warning: #d9b06e;
+  --color-warning-content: #171513;
+  --color-error: #e08a7e;
+  --color-error-content: #171513;
 
-  --radius-box: 1.25rem;
-  --radius-field: 0.625rem;
-  --radius-selector: 0.5rem;
+  --radius-box: 0.375rem;
+  --radius-field: 0.25rem;
+  --radius-selector: 0.25rem;
   --size-selector: 0.25rem;
   --size-field: 0.25rem;
   --border: 1px;
@@ -88,32 +88,35 @@
   --font-serif:
     var(--font-source-serif), var(--font-noto-serif-sc), ui-serif, Georgia,
     serif;
+  --color-card: var(--card);
 }
 
-/* Hero landscape colours, per theme. */
+/* Fixed colours for text and buttons laid over photos, in both themes. */
+@theme {
+  --color-rice: #f7f3ec;
+  --color-ink: #1c1a17;
+}
+
+/* Raised surfaces (the price card, the map frame), per theme. */
 :root,
 [data-theme="xingyu"] {
-  --sky-top: #c3d4dc;
-  --sky-bottom: #eef1e8;
-  --sky-glow: #f3dfb4;
-  --ridge-far: #8aa19b;
-  --ridge-mid: #5b7a6e;
-  --mist: #f1f4f1;
-  --mist-opacity: 0.7;
-  --star: #b9842c;
-  --star-opacity: 0.45;
+  --card: #ffffff;
+  --hero-scrim: 0.55;
 }
 
 [data-theme="xingyu-dark"] {
-  --sky-top: #070d16;
-  --sky-bottom: #1a2a3b;
-  --sky-glow: #2b3a4a;
-  --ridge-far: #2a3d52;
-  --ridge-mid: #1a2938;
-  --mist: #8197ae;
-  --mist-opacity: 0.3;
-  --star: #f6e7bf;
-  --star-opacity: 0.9;
+  --card: #2a2622;
+  --hero-scrim: 0.7;
+}
+
+/* The map has no dark style without an API key, so it is softened instead. */
+.map-embed {
+  filter: grayscale(1) contrast(0.95);
+}
+
+[data-theme="xingyu-dark"] .map-embed {
+  filter: grayscale(1) invert(0.88) contrast(0.85);
+  opacity: 0.85;
 }
 
 @layer base {
@@ -138,7 +141,7 @@
   h1,
   h2,
   h3 {
-    @apply font-serif;
+    @apply font-serif font-normal;
     text-wrap: balance;
   }
 
@@ -147,32 +150,16 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-secondary);
     outline-offset: 3px;
   }
 }
 
-/* The one orchestrated moment: the landscape settles in on page load. */
+/* The one orchestrated moment: the hero text settles in on page load. */
 @media (prefers-reduced-motion: no-preference) {
-  .hero-rise {
-    animation: hero-rise 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-    animation-delay: var(--delay, 0s);
-  }
-
   .hero-fade {
     animation: hero-fade 1s ease-out both;
     animation-delay: var(--delay, 0s);
-  }
-}
-
-@keyframes hero-rise {
-  from {
-    transform: translateY(var(--rise, 24px));
-    opacity: 0;
-  }
-  to {
-    transform: none;
-    opacity: 1;
   }
 }
 
