@@ -142,9 +142,19 @@
     ]
   },
   "Sitemap": {
+    "eyebrow": "Find your way",
     "title": "Sitemap",
+    "intro": "Everything on this site, in one place.",
     "mainNav": "On the home page",
-    "legalInfo": "Policies"
+    "legalInfo": "Policies",
+    "descriptions": {
+      "home": "The cottage at a glance, under Mount Kinabalu",
+      "gallery": "Photos of the rooms, the kitchen and the view",
+      "pricing": "Nightly rate and what is included",
+      "contact": "WhatsApp, email and how to find us",
+      "privacy": "What we collect when you contact us, and why",
+      "terms": "Bookings, house rules and cancellations"
+    }
   },
   "NotFound": {
     "title": "This page is not here",

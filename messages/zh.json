@@ -142,9 +142,19 @@
     ]
   },
   "Sitemap": {
+    "eyebrow": "页面导览",
     "title": "网站地图",
+    "intro": "本站所有页面，一目了然。",
     "mainNav": "首页内容",
-    "legalInfo": "政策"
+    "legalInfo": "政策",
+    "descriptions": {
+      "home": "京那巴鲁山下的小屋概览",
+      "gallery": "房间、厨房和窗外景色的照片",
+      "pricing": "每晚价格和包含的设施",
+      "contact": "WhatsApp、邮箱和交通指引",
+      "privacy": "联系我们时收集哪些信息，以及用途",
+      "terms": "预订、入住守则和取消政策"
+    }
   },
   "NotFound": {
     "title": "找不到这个页面",
