@@ -8,7 +8,7 @@ import { useTransition } from "react";
 
 const OPTIONS: { locale: Locale; label: string }[] = [
   { locale: "en", label: "EN" },
-  { locale: "zh", label: "中文" },
+  { locale: "zh", label: "中" },
 ];
 
 function saveLocale(locale: Locale) {
@@ -36,23 +36,29 @@ export default function LanguageSwitcher() {
     <div
       role="group"
       aria-label={t("language")}
-      className={`border-base-content/15 flex rounded-full border p-0.5 text-sm transition-opacity ${isPending ? "opacity-60" : ""}`}
+      className={`flex items-center text-sm transition-opacity ${isPending ? "opacity-60" : ""}`}
     >
-      {OPTIONS.map(({ locale, label }) => (
-        <button
-          key={locale}
-          type="button"
-          lang={locale === "zh" ? "zh-CN" : "en"}
-          aria-pressed={locale === current}
-          onClick={() => handleSwitch(locale)}
-          className={`rounded-full px-3 py-1 transition-colors ${
-            locale === current
-              ? "bg-base-content text-base-100"
-              : "text-base-content/70 hover:text-base-content"
-          }`}
-        >
-          {label}
-        </button>
+      {OPTIONS.map(({ locale, label }, index) => (
+        <span key={locale} className="flex items-center">
+          {index > 0 && (
+            <span aria-hidden className="text-base-content/30 px-1">
+              /
+            </span>
+          )}
+          <button
+            type="button"
+            lang={locale === "zh" ? "zh-CN" : "en"}
+            aria-pressed={locale === current}
+            onClick={() => handleSwitch(locale)}
+            className={`px-1 py-1 transition-colors ${
+              locale === current
+                ? "text-base-content"
+                : "text-base-content/50 hover:text-base-content"
+            }`}
+          >
+            {label}
+          </button>
+        </span>
       ))}
     </div>
   );

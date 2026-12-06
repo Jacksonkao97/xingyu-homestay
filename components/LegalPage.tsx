@@ -9,8 +9,8 @@ export default function LegalPage({
   const { title, updated, intro, sections } = useMessages()[namespace];
 
   return (
-    <main className="mx-auto max-w-3xl px-5 pt-32 pb-24 md:pt-40">
-      <h1 className="text-4xl font-semibold md:text-5xl">{title}</h1>
+    <main className="mx-auto max-w-3xl px-6 pt-16 pb-24 md:pt-24">
+      <h1 className="text-4xl md:text-5xl">{title}</h1>
       <p className="text-base-content/60 mt-3">{updated}</p>
       <p className="text-base-content/85 mt-8 text-lg leading-relaxed">
         {intro}
@@ -18,7 +18,7 @@ export default function LegalPage({
 
       {sections.map(({ heading, body, items }) => (
         <section key={heading} className="mt-12">
-          <h2 className="text-2xl font-semibold">{heading}</h2>
+          <h2 className="text-2xl">{heading}</h2>
           <p className="text-base-content/80 mt-3 leading-relaxed">{body}</p>
           {items.length > 0 && (
             <ul className="text-base-content/80 mt-4 list-disc space-y-2 pl-6 leading-relaxed">

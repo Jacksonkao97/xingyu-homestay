@@ -21,7 +21,7 @@ There is no test suite. Validate changes with `npm run lint`, `npm run typecheck
 
 ## Stack
 
-Next.js 16 (App Router) with React 19 and TypeScript 7 (strict), Tailwind CSS v4 with daisyUI 5, next-intl for i18n, next-themes for light/dark, lucide-react for icons. Path alias `@/*` maps to the repo root. There is no animation or carousel library: smooth scrolling is CSS (`scroll-behavior` plus `scroll-padding-top` for the fixed navbar), the gallery lightbox is a native `<dialog>`, and the hero's load animation is CSS keyframes in `app/globals.css` that respect `prefers-reduced-motion`.
+Next.js 16 (App Router) with React 19 and TypeScript 7 (strict), Tailwind CSS v4 with daisyUI 5, next-intl for i18n, next-themes for light/dark, lucide-react for icons. Path alias `@/*` maps to the repo root. There is no animation or carousel library: smooth scrolling is CSS (`scroll-behavior` plus `scroll-padding-top` for the sticky navbar), the gallery lightbox is a native `<dialog>`, and the hero (a full-bleed photo, `public/images/gallery/view.jpg`) fades its text in with CSS keyframes in `app/globals.css` that respect `prefers-reduced-motion`.
 
 ## Architecture
 
@@ -46,7 +46,7 @@ Supported locales are `en` and `zh`. `messages/en.json` and `messages/zh.json` m
 
 ### Theming
 
-Two custom daisyUI themes are defined in `app/globals.css`: `xingyu` (light, "highland dawn") and `xingyu-dark` ("highland night"). `next-themes` uses the theme names `light` / `dark` (default: the visitor's system setting) and maps them to those daisyUI names on the `data-theme` attribute; `ThemeSwitcher` toggles via `resolvedTheme`. Style with daisyUI semantic colors (`bg-base-100`, `text-base-content/70`, `btn-primary`, etc.) rather than raw colors so both themes work. The hero landscape uses its own per-theme CSS variables (`--sky-*`, `--ridge-*`, `--mist`, `--star`) defined next to the themes.
+Two custom daisyUI themes are defined in `app/globals.css`: `xingyu` (light, "rice paper": white and rice backgrounds, ink text and buttons, light oak accents) and `xingyu-dark` ("lamplit cabin": warm charcoal, rice-coloured text, wood-amber accent). The look is minimalist: hairline borders (`border-base-300`), no shadows, small radii, weight-400 serif headings, and an `Eyebrow` label (a short oak rule plus small caps) above each section title. The design comes from the Google Stitch project "Star-Whisper Cottage – Minimal Redesign". `next-themes` uses the theme names `light` / `dark` (default: the visitor's system setting) and maps them to those daisyUI names on the `data-theme` attribute; `ThemeSwitcher` toggles via `resolvedTheme`. Style with daisyUI semantic colors (`bg-base-100`, `text-base-content/70`, `btn-primary`, etc.) rather than raw colors so both themes work. Per-theme extras sit next to the themes: `--card` (exposed as `bg-card`, for the price card and map frame), `--hero-scrim` (how dark the hero photo's overlay is) and the `.map-embed` filter that greys the map and inverts it in dark mode. `text-rice` / `bg-ink` etc. are fixed colours for text and buttons laid over the hero photo.
 
 Typography: Source Serif 4 + Noto Serif SC for headings (`font-serif`, applied to `h1`–`h3` by default) and Source Sans 3 + Noto Sans SC for body text (`font-sans`). Source Serif/Sans are the Latin companions of Source Han (Noto CJK), so both languages share one design.
 

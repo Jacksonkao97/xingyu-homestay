@@ -32,14 +32,12 @@ export default function SitemapPage() {
   ];
 
   return (
-    <main className="mx-auto max-w-3xl px-5 pt-32 pb-24 md:pt-40">
-      <h1 className="text-4xl font-semibold md:text-5xl">{t("title")}</h1>
+    <main className="mx-auto max-w-3xl px-6 pt-16 pb-24 md:pt-24">
+      <h1 className="text-4xl md:text-5xl">{t("title")}</h1>
       <div className="mt-12 grid gap-12 sm:grid-cols-2">
         {groups.map(({ heading, links }) => (
           <section key={heading}>
-            <h2 className="text-base-content/60 text-lg font-semibold">
-              {heading}
-            </h2>
+            <h2 className="text-base-content/60 text-lg">{heading}</h2>
             <ul className="mt-4 space-y-3">
               {links.map(({ href, title }) => (
                 <li key={href}>

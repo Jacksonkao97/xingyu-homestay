@@ -23,6 +23,7 @@
     "secondaryCta": "See the house"
   },
   "Gallery": {
+    "eyebrow": "The house",
     "title": "A Glimpse Inside",
     "subtitle": "Explore the interiors and cozy corners of the cottage.",
     "open": "View {title} larger",
@@ -40,6 +41,7 @@
     ]
   },
   "PricingSection": {
+    "eyebrow": "Stay",
     "title": "Amenities & Pricing",
     "subtitle": "The whole house is yours for the night, with everything you need for a slow, comfortable stay.",
     "perNight": "per night",
@@ -56,6 +58,7 @@
     ]
   },
   "Contact": {
+    "addressLabel": "Address",
     "ready": "Ready to Relax?",
     "getInTouch": "Get in touch",
     "subtitle": "Have questions about your stay? We're here to help you plan your perfect getaway.",
