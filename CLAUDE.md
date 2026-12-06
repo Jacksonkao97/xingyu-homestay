@@ -31,6 +31,7 @@ Next.js 16 (App Router) with React 19 and TypeScript 7 (strict), Tailwind CSS v4
 - Sections are server components. Only interactive pieces are client components: `Navigation` (mobile menu), `LanguageSwitcher`, `ThemeSwitcher`, `Gallery` (lightbox) and `TrackedLink` (an external link that sends a GA event).
 - `components/LegalPage.tsx` renders the Privacy and Terms pages from the `Privacy` / `Terms` message namespaces (`title`, `updated`, `intro`, `sections[]`).
 - `app/api/send-email/route.ts` is a POST endpoint that sends an inquiry email through Gmail with nodemailer. No UI calls it yet.
+- `next.config.ts` sends the security headers (Content-Security-Policy, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy) on every route; Vercel adds HSTS. When the site starts loading something from a new host (a script, image, iframe or API), add that host to the CSP there or the browser will block it.
 - `app/robots.ts` and `app/sitemap.xml/route.ts` generate SEO files; `app/sitemap/page.tsx` is the human-readable sitemap. When adding a page, add it to `PAGES` in `lib/site.ts` and to the sitemap page.
 - `public/images/og-image.jpg` is the link-preview image (1200×630), a screenshot of the hero.
 - The site icon (a cottage under Kinabalu and a star) is `app/icon.svg`, picked up by Next.js file conventions. `app/favicon.ico` (16/32/48) and `app/apple-icon.png` (180×180, square corners, since iOS rounds them) are rendered from it; regenerate both whenever the SVG changes.
