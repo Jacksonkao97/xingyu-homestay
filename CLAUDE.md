@@ -62,13 +62,13 @@ User actions (theme toggle, language switch, contact and map clicks, gallery ope
 
 `.env*` files are git-ignored. `NEXT_PUBLIC_*` values are inlined at build time, so a change on Vercel needs a redeploy. Variables used:
 
-| Variable                                             | Used for                                                          |
-| ---------------------------------------------------- | ----------------------------------------------------------------- |
-| `NEXT_PUBLIC_BASE_URL`                               | metadata, robots, sitemap (defaults to `https://xingyucabin.com`) |
-| `NEXT_PUBLIC_WHATSAPP_NUMBER`                        | WhatsApp link and JSON-LD phone (digits only, no `+`)             |
-| `NEXT_PUBLIC_MAILBOX`                                | contact email                                                     |
-| `NEXT_PUBLIC_GA_ID`                                  | Google Analytics (production only)                                |
-| `GMAIL_USER`, `GMAIL_APP_PASSWORD`, `GMAIL_RECEIVER` | `/api/send-email`                                                 |
+| Variable                                             | Used for                                                           |
+| ---------------------------------------------------- | ------------------------------------------------------------------ |
+| `NEXT_PUBLIC_BASE_URL`                               | metadata, robots, sitemap (defaults to `https://xingyucabin.com`)  |
+| `NEXT_PUBLIC_WHATSAPP_NUMBER`                        | WhatsApp link and JSON-LD phone (non-digits like `+` are stripped) |
+| `NEXT_PUBLIC_MAILBOX`                                | contact email                                                      |
+| `NEXT_PUBLIC_GA_ID`                                  | Google Analytics (production only)                                 |
+| `GMAIL_USER`, `GMAIL_APP_PASSWORD`, `GMAIL_RECEIVER` | `/api/send-email`                                                  |
 
 ## Conventions
 

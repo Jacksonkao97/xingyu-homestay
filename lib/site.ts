@@ -4,8 +4,10 @@
 export const SITE_URL =
   process.env.NEXT_PUBLIC_BASE_URL || "https://xingyucabin.com";
 
-export const WHATSAPP_NUMBER =
-  process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "60123456789";
+// Digits only (wa.me and formatPhone need them), so "+60 12-345 6789" works too.
+export const WHATSAPP_NUMBER = (
+  process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "60123456789"
+).replace(/\D/g, "");
 
 export const MAILBOX =
   process.env.NEXT_PUBLIC_MAILBOX || "contact@xingyucabin.com";
