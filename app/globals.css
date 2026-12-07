@@ -151,7 +151,32 @@
   }
 }
 
-/* The one orchestrated moment: the hero text settles in on page load. */
+/* Buttons ease between states instead of snapping. Ink buttons soften a
+   little on hover (daisyUI's default darkening is invisible on ink), and every
+   button gives a slight press. */
+.btn {
+  transition-duration: 0.3s;
+  transition-property:
+    color, background-color, border-color, box-shadow, transform, translate,
+    scale;
+}
+
+.btn-primary:hover:not(:active) {
+  --btn-bg: color-mix(
+    in oklab,
+    var(--color-primary) 86%,
+    var(--color-base-100)
+  );
+  --btn-border: var(--btn-bg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn:active {
+    scale: 0.98;
+  }
+}
+
+/* The hero text settles in on page load. */
 @media (prefers-reduced-motion: no-preference) {
   .hero-fade {
     animation: hero-fade 1s ease-out both;
@@ -167,5 +192,100 @@
   to {
     opacity: 1;
     transform: none;
+  }
+}
+
+/* Small pieces that appear on demand: the mobile menu and the theme icon. */
+@media (prefers-reduced-motion: no-preference) {
+  .fade-in {
+    animation: hero-fade 0.3s ease-out both;
+  }
+
+  .icon-swap {
+    animation: icon-swap 0.4s ease-out both;
+  }
+}
+
+@keyframes icon-swap {
+  from {
+    opacity: 0;
+    rotate: -45deg;
+  }
+  to {
+    opacity: 1;
+    rotate: none;
+  }
+}
+
+/* Gallery lightbox: the photo, its controls and the backdrop fade in with a
+   slight scale, and fade out again on close. Browsers without @starting-style
+   simply show and hide it. */
+@media (prefers-reduced-motion: no-preference) {
+  .lightbox,
+  .lightbox::backdrop {
+    opacity: 0;
+    transition:
+      opacity 0.3s ease-out,
+      scale 0.3s ease-out,
+      display 0.3s allow-discrete,
+      overlay 0.3s allow-discrete;
+  }
+
+  .lightbox {
+    scale: 0.98;
+  }
+
+  .lightbox[open],
+  .lightbox[open]::backdrop {
+    opacity: 1;
+    scale: 1;
+  }
+
+  @starting-style {
+    .lightbox[open],
+    .lightbox[open]::backdrop {
+      opacity: 0;
+    }
+
+    .lightbox[open] {
+      scale: 0.98;
+    }
+  }
+
+  /* Each photo fades in as you step through them. */
+  .lightbox-photo {
+    animation: lightbox-photo 0.4s ease-out both;
+  }
+}
+
+@keyframes lightbox-photo {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Section content drifts up and fades in as it scrolls into view. Pure CSS
+   (scroll-driven animations); browsers without them show it straight away. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 5% cover 30%;
+    }
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
+  to {
+    opacity: 1;
+    translate: none;
   }
 }

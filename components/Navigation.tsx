@@ -45,7 +45,7 @@ export default function Navigation() {
             <li key={id}>
               <a
                 href={href}
-                className="text-base-content/70 hover:text-base-content decoration-accent underline-offset-8 transition-colors hover:underline"
+                className="text-base-content/70 hover:text-base-content hover:decoration-accent underline decoration-transparent underline-offset-8 transition-colors duration-300"
               >
                 {t(id)}
               </a>
@@ -77,7 +77,7 @@ export default function Navigation() {
       {isOpen && (
         <div
           id="mobile-menu"
-          className="bg-base-100 border-base-300 h-[calc(100dvh-3.75rem)] border-t px-6 py-8 md:hidden"
+          className="fade-in bg-base-100 border-base-300 h-[calc(100dvh-3.75rem)] border-t px-6 py-8 md:hidden"
         >
           <ul>
             {links.map(({ id, href }) => (
