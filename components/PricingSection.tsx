@@ -30,11 +30,15 @@ export default function PricingSection() {
     <section id="pricing" className="bg-base-200 py-24 md:py-32">
       <div className="mx-auto grid max-w-6xl gap-14 px-6 md:grid-cols-12 md:items-start md:gap-8">
         <div className="md:col-span-7 md:pr-8">
-          <Eyebrow>{t("eyebrow")}</Eyebrow>
-          <h2 className="mt-5 text-3xl md:text-4xl">{t("title")}</h2>
-          <p className="text-base-content/70 mt-4 max-w-xl">{t("subtitle")}</p>
+          <div className="reveal">
+            <Eyebrow>{t("eyebrow")}</Eyebrow>
+            <h2 className="mt-5 text-3xl md:text-4xl">{t("title")}</h2>
+            <p className="text-base-content/70 mt-4 max-w-xl">
+              {t("subtitle")}
+            </p>
+          </div>
 
-          <ul className="mt-10 grid gap-x-8 sm:grid-cols-2">
+          <ul className="reveal mt-10 grid gap-x-8 sm:grid-cols-2">
             {amenities.map(({ icon, label }) => {
               const Icon = AMENITY_ICONS[icon] ?? Trees;
               return (
@@ -54,7 +58,7 @@ export default function PricingSection() {
           </ul>
         </div>
 
-        <div className="bg-card border-base-300 rounded-box border p-8 md:col-span-5 md:mt-2">
+        <div className="reveal bg-card border-base-300 rounded-box border p-8 md:col-span-5 md:mt-2">
           <p className="text-base-content/70 text-sm">{t("standardRate")}</p>
           <p className="mt-4 flex items-baseline gap-3">
             <span className="font-serif text-5xl">RM {PRICE_PER_NIGHT}</span>

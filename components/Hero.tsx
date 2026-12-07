@@ -66,9 +66,15 @@ export default function Hero() {
             </TrackedLink>
             <a
               href="#gallery"
-              className="text-rice decoration-rice/50 hover:decoration-rice underline underline-offset-[6px] transition-colors"
+              className="group text-rice decoration-rice/50 hover:decoration-rice underline underline-offset-[6px] transition-colors"
             >
-              {t("secondaryCta")} →
+              {t("secondaryCta")}{" "}
+              <span
+                aria-hidden
+                className="inline-block transition-transform duration-300 group-hover:translate-x-1"
+              >
+                →
+              </span>
             </a>
           </div>
         </div>

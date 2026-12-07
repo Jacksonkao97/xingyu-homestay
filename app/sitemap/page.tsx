@@ -61,7 +61,7 @@ export default function SitemapPage() {
                       </span>
                     </span>
                     <ArrowRight
-                      className="text-base-content/40 group-hover:text-secondary size-5 shrink-0 transition-colors"
+                      className="text-base-content/40 group-hover:text-secondary size-5 shrink-0 transition duration-300 group-hover:translate-x-1"
                       strokeWidth={1.5}
                       aria-hidden
                     />

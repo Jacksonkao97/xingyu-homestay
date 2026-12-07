@@ -41,9 +41,17 @@ export default function ThemeSwitcher() {
       aria-label={isDark ? t("toLight") : t("toDark")}
     >
       {isDark ? (
-        <Sun className="size-[1.125rem]" strokeWidth={1.5} />
+        <Sun
+          key="sun"
+          className="icon-swap size-[1.125rem]"
+          strokeWidth={1.5}
+        />
       ) : (
-        <Moon className="size-[1.125rem]" strokeWidth={1.5} />
+        <Moon
+          key="moon"
+          className="icon-swap size-[1.125rem]"
+          strokeWidth={1.5}
+        />
       )}
     </button>
   );

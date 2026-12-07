@@ -34,7 +34,7 @@ export default function ContactSection() {
   return (
     <section id="contact" className="py-24 md:py-32">
       <div className="mx-auto grid max-w-6xl gap-14 px-6 md:grid-cols-2 md:gap-16">
-        <div>
+        <div className="reveal">
           <Eyebrow>{t("ready")}</Eyebrow>
           <h2 className="mt-5 text-3xl md:text-4xl">{t("getInTouch")}</h2>
           <p className="text-base-content/70 mt-4 max-w-md">{t("subtitle")}</p>
@@ -58,7 +58,7 @@ export default function ContactSection() {
                     </span>
                   </span>
                   <ArrowRight
-                    className="text-base-content/40 group-hover:text-secondary size-5 shrink-0 transition-colors"
+                    className="text-base-content/40 group-hover:text-secondary size-5 shrink-0 transition duration-300 group-hover:translate-x-1"
                     strokeWidth={1.5}
                     aria-hidden
                   />
@@ -75,11 +75,11 @@ export default function ContactSection() {
                 event="contact_map_click"
                 category="contact"
                 label="open_map"
-                className="text-secondary mt-2 inline-flex items-center gap-1 text-sm underline-offset-4 hover:underline"
+                className="group/map text-secondary decoration-secondary/0 hover:decoration-secondary mt-2 inline-flex items-center gap-1 text-sm underline underline-offset-4 transition-colors"
               >
                 {t("openMap")}
                 <ArrowUpRight
-                  className="size-4"
+                  className="size-4 transition-transform duration-300 group-hover/map:translate-x-0.5 group-hover/map:-translate-y-0.5"
                   strokeWidth={1.5}
                   aria-hidden
                 />
@@ -88,7 +88,7 @@ export default function ContactSection() {
           </ul>
         </div>
 
-        <div className="border-base-300 bg-card rounded-box relative aspect-[4/3] overflow-hidden border md:aspect-auto md:min-h-[26rem]">
+        <div className="reveal border-base-300 bg-card rounded-box relative aspect-[4/3] overflow-hidden border md:aspect-auto md:min-h-[26rem]">
           <iframe
             src={MAP_EMBED_URL}
             title={t("mapTitle")}

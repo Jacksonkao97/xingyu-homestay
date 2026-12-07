@@ -27,7 +27,7 @@ export default function Footer() {
               <Link
                 key={key}
                 href={href}
-                className="hover:text-base-content transition-colors"
+                className="hover:text-base-content transition-colors duration-300"
               >
                 {t(key)}
               </Link>
